@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apply Now - Digital Business Bootcamp</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+<style>
+body{
+font-family:Poppins;
+background: linear-gradient(135deg,#0a0a0a,#1a1a2e);
+color:white;
+}
+.glass{
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(20px);
+padding:30px;
+border-radius:20px;
+}
+.btn{
+background:linear-gradient(45deg,gold,orange);
+padding:12px;
+border-radius:15px;
+font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="min-h-screen flex items-center justify-center px-4">
+
+<div class="glass w-full max-w-lg">
+
+<h2 class="text-3xl text-center text-yellow-400 mb-6">
+Apply Now
+</h2>
+
+<form id="applyForm" class="space-y-4">
+
+<input type="text" id="name" placeholder="Full Name" required class="w-full p-3 rounded text-black">
+
+<input type="number" id="age" placeholder="Age" required class="w-full p-3 rounded text-black">
+
+<input type="text" id="mobile" placeholder="Mobile Number" required class="w-full p-3 rounded text-black">
+
+<input type="email" id="email" placeholder="Email" required class="w-full p-3 rounded text-black">
+
+<input type="text" id="location" placeholder="Location" required class="w-full p-3 rounded text-black">
+
+<button type="button" onclick="payNow()" class="btn w-full">
+🚀 Apply & Next
+</button>
+
+</form>
+
+</div>
+</div>
+
+<!-- EMAILJS -->
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script>
+(function(){
+emailjs.init("M4Nn5uCcZdBLfXJVZ");
+})();
+</script>
+
+<!-- RAZORPAY -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+function payNow(){
+
+let name = document.getElementById("name").value;
+let email = document.getElementById("email").value;
+let mobile = document.getElementById("mobile").value;
+
+if(!name || !email || !mobile){
+alert("Please fill all details");
+return;
+}
+
+var options = {
+"key": "rzp_test_SYgbrCG8xVYHEI",
+"amount": "29900",
+"currency": "INR",
+"name": "Digital Business Bootcamp",
+"description": "Registration Fee",
+
+"handler": function (response){
+
+// ✅ Google Sheet data send
+fetch("https://script.google.com/macros/s/AKfycbw6i5bBwWXmTSM1iJRTDRZcT1e4kB1pP_S1Nsw31j5wwdlHzeDcVEuNe0K8HRcldX8/exec", {
+method: "POST",
+headers: {
+"Content-Type": "application/json"
+},
+body: JSON.stringify({
+name: name,
+age: document.getElementById("age").value,
+mobile: mobile,
+email: email,
+location: document.getElementById("location").value
+})
+});
+
+// ✅ Email send
+emailjs.send("service_gy87uzi","template_it1v5eu",{
+name: name,
+email: email,
+mobile: mobile
+});
+
+// ✅ Success message
+alert("Payment Successful 🎉 Check your Email");
+
+window.location.href="success.html";
+
+},
+"prefill": {
+"name": name,
+"email": email,
+"contact": mobile
+},
+
+"theme": {
+"color": "#FFD700"
+}
+};
+
+var rzp = new Razorpay(options);
+rzp.open();
+}
+</script>
+
+</body>
+</html>

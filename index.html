@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Business Bootcamp - Start Earning From Home</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.3);
+        }
+        .gold-gradient {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 50%, #FF8C00 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .btn-gold {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 50%, #FF8C00 100%);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.4);
+            transition: all 0.3s ease;
+        }
+        .btn-gold:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(255, 215, 0, 0.6);
+        }
+        .section-padding {
+            padding: 100px 0;
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-fadeInUp {
+            animation: fadeInUp 1s ease forwards;
+        }
+        .sticky-bottom {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-5px); }
+            100% { transform: translateX(-50%) translateY(0); }
+        }
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 100px;
+            right: 20px;
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            color: white;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+        .step-item {
+            transition: all 0.3s ease;
+        }
+        .step-item:hover {
+            transform: translateY(-10px);
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        .testimonial-slide {
+            transition: transform 0.5s ease;
+        }
+        @media (max-width: 768px) {
+            .section-padding {
+                padding: 60px 0;
+            }
+            .sticky-bottom {
+                bottom: 10px;
+                width: 90%;
+                max-width: 350px;
+            }
+        }
+    </style>
+</head>
+<!-- 🔥 STICKY APPLY BUTTON -->
+<div class="sticky-bottom">
+    <a href="apply.html" class="btn-gold text-black font-bold py-4 px-10 rounded-2xl shadow-lg">
+        🚀 Apply Now - Limited Seats
+    </a>
+</div>
+<body>
+    <!-- Hero Section -->
+    <section id="hero" class="min-h-screen flex items-center justify-center px-4 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-black/80 via-transparent to-black/80"></div>
+        <div class="container mx-auto text-center relative z-10 max-w-4xl px-4">
+            <div class="animate-fadeInUp">
+                <h1 class="text-5xl md:text-7xl font-bold mb-6 gold-gradient">
+                    Start Earning From Home
+                </h1>
+                <p class="text-xl md:text-2xl mb-8 text-gray-300 font-semibold">
+                    Earn <span class="gold-gradient text-3xl md:text-4xl font-bold">₹5,000 – ₹30,000+</span> per month
+                </p>
+                <div class="bg-red-500/20 glass p-6 rounded-2xl max-w-2xl mx-auto mb-8">
+                    <p class="text-2xl font-bold text-red-300">⚡ LIMITED SEATS AVAILABLE ⚡</p>
+                </div>
+                <a href="apply.html" class="btn-gold text-black font-bold py-5 px-12 text-xl rounded-2xl inline-block">
+                    <i class="fas fa-rocket mr-3"></i>Apply Now
+                </a>
+            </div>
+        </div>
+        <div class="absolute top-20 right-10 w-64 h-64 bg-gradient-to-r from-yellow-400/20 to-orange-500/20 rounded-full blur-3xl animate-pulse"></div>
+        <div class="absolute bottom-20 left-10 w-80 h-80 bg-gradient-to-r from-yellow-400/10 to-orange-500/10 rounded-full blur-3xl animate-pulse delay-1000"></div>
+    </section>
+
+    <!-- Trust Section -->
+    <section class="section-padding bg-gradient-to-b from-black to-gray-900/50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 gold-gradient">Trusted By Lakhs Of Peoples</h2>
+                <p class="text-xl text-gray-400 max-w-2xl mx-auto">Joined 2,90,000+ students+housewifes already earning from home</p>
+            </div>
+            <div class="grid md:grid-cols-4 gap-6 max-w-4xl mx-auto">
+                <div class="glass p-8 rounded-3xl text-center">
+                    <div class="w-20 h-20 bg-green-500/20 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-shield-alt text-2xl text-green-400"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">Secure Payment</h3>
+                    <p class="text-gray-400">Powered by Razorpay</p>
+                </div>
+                <div class="glass p-8 rounded-3xl text-center">
+                    <div class="w-20 h-20 bg-blue-500/20 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-user-graduate text-2xl text-blue-400"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">Beginner Friendly</h3>
+                    <p class="text-gray-400">No experience needed</p>
+                </div>
+                <div class="glass p-8 rounded-3xl text-center">
+                    <div class="w-20 h-20 bg-purple-500/20 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-thumbs-up text-2xl text-purple-400"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">Trusted Training System</h3>
+                    <p class="text-gray-400">Proven system</p>
+                </div>
+                <div class="glass p-8 rounded-3xl text-center">
+                    <div class="w-20 h-20 bg-yellow-500/20 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-infinity text-2xl text-yellow-400"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">Lifetime Access</h3>
+                    <p class="text-gray-400">Unlimited support</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how" class="section-padding">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-20">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 gold-gradient">How It Works</h2>
+                <p class="text-xl text-gray-400 max-w-3xl mx-auto">4 Simple Steps to Start Earning ₹5,000 - ₹30,000+ Monthly</p>
+            </div>
+            <div class="grid md:grid-cols-4 gap-8 max-w-6xl mx-auto">
+                <div class="step-item text-center glass p-8 rounded-3xl">
+                    <div class="w-20 h-20 bg-gradient-to-r from-blue-500 to-purple-600 rounded-3xl flex items-center justify-center mx-auto mb-6 text-2xl">
+                        1
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Fill Form</h3>
+                    <p class="text-gray-400">Complete our simple application</p>
+                </div>
+                <div class="step-item text-center glass p-8 rounded-3xl">
+                    <div class="w-20 h-20 bg-gradient-to-r from-green-500 to-blue-600 rounded-3xl flex items-center justify-center mx-auto mb-6 text-2xl">
+                        2
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Pay Registration fees</h3>
+                    <p class="text-gray-400">Secure one-time payment</p>
+                </div>
+                <div class="step-item text-center glass p-8 rounded-3xl">
+                    <div class="w-20 h-20 bg-gradient-to-r from-purple-500 to-pink-600 rounded-3xl flex items-center justify-center mx-auto mb-6 text-2xl">
+                        3
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Get Access</h3>
+                    <p class="text-gray-400">Exclusive training materials</p>
+                </div>
+                <div class="step-item text-center glass p-8 rounded-3xl">
+                    <div class="w-20 h-20 bg-gradient-to-r from-orange-500 to-red-600 rounded-3xl flex items-center justify-center mx-auto mb-6 text-2xl">
+                        4
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Start Earning</h3>
+                    <p class="text-gray-400">Learn skills & Earn daily</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What You Get -->
+<!-- 🔥 PREMIUM BENEFITS SECTION -->
+<section class="section-padding bg-gradient-to-b from-black to-gray-900/50">
+    <div class="container mx-auto px-4">
+
+        <div class="text-center mb-16">
+            <h2 class="text-4xl md:text-5xl font-bold gold-gradient mb-6">
+                Premium Benefits
+            </h2>
+            <p class="text-gray-400 text-xl">Everything You get after Registration</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+
+            <!-- Item -->
+            <div class="flex items-start gap-4 glass p-6 rounded-2xl">
+                <i class="fas fa-video text-green-400 text-2xl"></i>
+                <p>3 Days Live Training (1 hour daily)</p>
+            </div>
+
+            <div class="flex items-start gap-4 glass p-6 rounded-2xl">
+                <i class="fas fa-question-circle text-blue-400 text-2xl"></i>
+                <p>Q/A Session</p>
+            </div>
+
+            <div class="flex items-start gap-4 glass p-6 rounded-2xl">
+                <i class="fas fa-play-circle text-purple-400 text-2xl"></i>
+                <p>Pre-Recorded Videos</p>
+            </div>
+
+            <div class="flex items-start gap-4 glass p-6 rounded-2xl">
+                <i class="fas fa-user-tie text-yellow-400 text-2xl"></i>
+                <p>Lifetime Coach Support</p>
+            </div>
+
+            <div class="flex items-start gap-4 glass p-6 rounded-2xl">
+                <i class="fas fa-users text-pink-400 text-2xl"></i>
+                <p>Lifetime Community Access</p>
+            </div>
+
+            <div class="flex items-start gap-4 glass p-6 rounded-2xl">
+                <i class="fas fa-infinity text-orange-400 text-2xl"></i>
+                <p>Lifetime Training Access</p>
+            </div>
+
+            <div class="flex items-start gap-4 glass p-6 rounded-2xl">
+                <i class="fas fa-rupee-sign text-green-500 text-2xl"></i>
+                <p>Exclusive Training: Earn ₹10,00,000 in 365 Days</p>
+            </div>
+
+            <div class="flex items-start gap-4 glass p-6 rounded-2xl">
+                <i class="fas fa-handshake text-blue-500 text-2xl"></i>
+                <p>Personal Interaction with Mentors</p>
+            </div>
+
+  
+    </div>
+</section>
+    <section class="section-padding bg-gradient-to-b from-gray-900/50 to-black">
+        <div class="container mx-auto px-4">
+            <div class="grid lg:grid-cols-2 gap-12 items-center max-w-6xl mx-auto">
+                <div>
+                    <h2 class="text-4xl md:text-5xl font-bold mb-8 gold-gradient">What You Get</h2>
+                    <div class="space-y-6 mb-8">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-gradient-to-r from-green-500 to-blue-600 rounded-2xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-play-circle text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold mb-2">Step-by-Step Training</h3>
+                                <p class="text-gray-400">Complete video modules</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-gradient-to-r from-green-500 to-blue-600 rounded-2xl flex items-center justify-center flex-shrink-0">
+                                <i class="fab fa-whatsapp text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold mb-2">WhatsApp Support</h3>
+                                <p class="text-gray-400">24/7 doubt clearing</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-gradient-to-r from-green-500 to-blue-600 rounded-2xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-headset text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold mb-2">Lifetime Guidance</h3>
+                                <p class="text-gray-400">Forever access & updates</p>
+
+
+</section>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="apply.html" class="btn-gold text-black font-bold py-4 px-8 text-xl rounded-2xl inline-flex items-center">
+                        <i class="fas fa-arrow-right mr-3"></i>Get Instant Access
+                    </a>
+                </div>
+                <div class="glass p-8 rounded-3xl">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Benefits" class="w-full rounded-2xl shadow-2xl">
+                    <p class="text-center mt-4 text-sm text-gray-500">Proven earning system - Start today!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+<div class="text-center mt-10">
+    <a href="apply.html" class="btn-gold text-black font-bold py-4 px-8 rounded-2xl">
+        🔥 Secure Your Seat Now
+    </a>
+</div>
+
+    <!-- Video Section -->
+    <section id="video" class="section-padding">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl md:text-5xl font-bold mb-8 gold-gradient">Watch How It Works</h2>
+            <div class="glass max-w-4xl mx-auto p-8 rounded-3xl">
+                <div class="aspect-video bg-black rounded-2xl overflow-hidden mx-auto max-w-3xl">
+                    <iframe class="w-full h-full" src="https://www.youtube.com/embed/c0POKcU2Crw?si=2yVg19jAEq61ExHr" frameborder="0" allowfullscreen></iframe>
+
+                </div>
+            </div>
+        </div>
+    </section>
+<div class="text-center mt-8">
+    <a href="apply.html" class="btn-gold text-black font-bold py-4 px-10 rounded-2xl">
+        👉 I Want To Start Earning Now
+    </a>
+</div>
+
+<!-- 🔥 CONTACT / COMPLAINT SECTION -->
+<section class="section-padding bg-gradient-to-b from-gray-900/50 to-black">
+
+    <div class="container mx-auto px-4 text-center max-w-3xl">
+
+        <div class="glass p-10 rounded-3xl">
+
+            <h2 class="text-3xl md:text-4xl font-bold gold-gradient mb-4">
+                Need Help or Have a Complain?
+            </h2>
+
+            <p class="text-gray-400 mb-6">
+                You can contact us anytime. Our support team will respond as soon as possible.
+            </p>
+
+            <!-- EMAIL BUTTON -->
+            <a href="mailto:youremail@gmail.com?subject=Complaint%20Regarding%20Bootcamp&body=Hello%2C%20I%20have%20an%20issue..."
+               class="btn-gold text-black font-bold py-4 px-8 rounded-2xl inline-flex items-center justify-center">
+                
+                <i class="fas fa-envelope mr-3"></i> Send Email
+            </a>
+
+            <!-- OR EMAIL TEXT -->
+            <p class="text-gray-500 mt-6">
+                Or mail us directly at: <span class="text-yellow-400">funnelsupport@gmail.com</span>
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+    <!-- 🔥 PREMIUM FOLLOW US FOOTER (ADDED) -->
+    <footer class="bg-black border-t border-gray-800 mt-20">
+
+        <div class="container mx-auto px-6 py-12 text-center">
+
+            <h2 class="text-3xl font-bold gold-gradient mb-6">Connect With Us</h2>
+
+            <p class="text-gray-400 mb-8">Stay connected for updates, training & support</p>
+
+            <div class="flex justify-center gap-10 text-3xl">
+
+                <a href="https://instagram.com/achieversclubofficial" target="_blank" class="text-pink-500 hover:scale-125 transition duration-300">
+                    <i class="fab fa-instagram"></i>
+                    <p class="text-sm mt-2 text-white">Instagram</p>
+                </a>
+
+                <a href="https://youtube.com/@AchieversClubTalks" target="_blank" class="text-red-500 hover:scale-125 transition duration-300">
+                    <i class="fab fa-youtube"></i>
+                    <p class="text-sm mt-2 text-white">YouTube</p>
+                </a>
+
+                <a href="mailto:funnelsupport@gmail.com" class="text-blue-400 hover:scale-125 transition duration-300">
+                    <i class="fas fa-envelope"></i>
+                    <p class="text-sm mt-2 text-white">Email</p>
+                </a>
+
+            </div>
+
+            <p class="text-gray-500 mt-10 text-sm">
+                © 2026 Digital Business Bootcamp | All Rights Reserved
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>
